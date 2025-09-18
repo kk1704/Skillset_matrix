@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Matrix</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Skill Matrix</h1>
+        <div id="user-info" style="display:none;">
+            Welcome, <span id="user-role"></span>!
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main id="app-root">
+        <!-- App content will be rendered here by JavaScript -->
+        <div id="login-view">
+            <h2>Welcome!</h2>
+            <p>In a real application, authentication would be handled by a main authentication service. For this demo, please select a role to view the UI. This will simulate obtaining a JWT.</p>
+            <button onclick="loginAs('manager')">Log in as Manager</button>
+            <button onclick="loginAs('engineer')">Log in as Engineer</button>
+        </div>
+
+        <div id="manager-view" class="view" style="display:none;">
+            <h2>Manager Dashboard</h2>
+            <div class="management-section">
+                <h3>Categories</h3>
+                <form id="form-add-category">
+                    <input type="text" id="input-category-name" placeholder="New category name" required>
+                    <button type="submit">Add Category</button>
+                </form>
+                <ul id="list-categories"></ul>
+            </div>
+            <div class="management-section">
+                <h3>Service Lines</h3>
+                <form id="form-add-serviceline">
+                    <input type="text" id="input-serviceline-name" placeholder="New service line name" required>
+                    <button type="submit">Add Service Line</button>
+                </form>
+                <ul id="list-servicelines"></ul>
+            </div>
+            <div class="management-section">
+                <h3>Vendors</h3>
+                <form id="form-add-vendor">
+                    <input type="text" id="input-vendor-name" placeholder="New vendor name" required>
+                    <button type="submit">Add Vendor</button>
+                </form>
+                <ul id="list-vendors"></ul>
+            </div>
+            <hr>
+            <h2>Reports</h2>
+            <div id="reports-section">
+                <!-- Reports will be displayed here -->
+            </div>
+        </div>
+
+        <div id="engineer-view" class="view" style="display:none;">
+            <h2>My Skills</h2>
+            <div class="management-section">
+                <form id="form-add-skill">
+                    <select id="select-skill-category" required></select>
+                    <select id="select-skill-serviceline" required></select>
+                    <select id="select-skill-vendor" required></select>
+                    <select id="select-skill-proficiency" required>
+                        <option value="" disabled selected>Select Proficiency</option>
+                        <option value="No knowledge">No knowledge</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Hands on exp">Hands on exp</option>
+                        <option value="SME">SME</option>
+                    </select>
+                    <button type="submit">Add Skill</button>
+                </form>
+                <ul id="list-skills"></ul>
+            </div>
+
+            <hr>
+
+            <h2>My Certifications</h2>
+            <div class="management-section">
+                <form id="form-add-certification">
+                    <select id="select-cert-category" required></select>
+                    <select id="select-cert-serviceline" required></select>
+                    <select id="select-cert-vendor" required></select>
+                    <input type="date" id="input-cert-issuedate" required>
+                    <input type="date" id="input-cert-expirydate">
+                    <button type="submit">Add Certification</button>
+                </form>
+                <ul id="list-certifications"></ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
